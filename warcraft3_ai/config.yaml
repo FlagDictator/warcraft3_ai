@@ -1,0 +1,39 @@
+# Конфигурация обучения
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  epochs: 100
+  validation_split: 0.2
+  save_every: 10
+  
+# Конфигурация модели
+model:
+  state_dim: 512
+  action_dim: 256
+  hidden_dim: 1024
+  num_layers: 3
+  dropout: 0.1
+  
+# Конфигурация данных
+data:
+  replay_dir: "data/replays/"
+  processed_dir: "data/processed/"
+  dataset_dir: "data/datasets/"
+  min_mmr: 2000  # Минимальный MMR для обучения
+  races: ["HUMAN", "ORC", "UNDEAD", "NIGHTELF"]
+  
+# Конфигурация парсера
+parser:
+  extract_every_n_frames: 30  # Каждый 30-й кадр (~1 секунда)
+  actions_to_extract:
+    - "TRAIN_UNIT"
+    - "BUILD_STRUCTURE"
+    - "RESEARCH_UPGRADE"
+    - "USE_ABILITY"
+    - "MOVE_UNIT"
+    - "ATTACK_UNIT"
+    
+# Пути
+paths:
+  model_save: "models/"
+  logs: "logs/"
